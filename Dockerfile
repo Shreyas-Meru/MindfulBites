@@ -29,6 +29,9 @@ COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 ENV PORT=8080
 EXPOSE $PORT
 
+# Set PYTHONPATH so absolute imports in main.py work correctly
+ENV PYTHONPATH=/app/backend
+
 # Start the application using Uvicorn
 # We use the shell form to allow environment variable expansion
 CMD uvicorn backend.main:app --host 0.0.0.0 --port $PORT
