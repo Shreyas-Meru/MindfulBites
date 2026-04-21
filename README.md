@@ -71,3 +71,4 @@ The frontend is designed with a "Liquid Smooth" glassmorphic aesthetic using pur
 - Users provide their mood and current cravings manually.
 - The "Available Time" metric is simulated for this prototype (would connect to Google Calendar via `google-api-python-client` in production).
 - Food suggestions provided by the AI are generalized recommendations and do not constitute professional medical advice.
+
