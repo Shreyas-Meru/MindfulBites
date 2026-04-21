@@ -1,4 +1,4 @@
-import { Terminal } from 'lucide-react';
+import React from 'react';
 
 export default function ResultCard({ result }) {
   if (!result) return null;
@@ -7,19 +7,6 @@ export default function ResultCard({ result }) {
 
   return (
     <div className="glass-card result-card">
-      
-      {/* Visible Intelligence Terminal */}
-      <div className="decision-terminal">
-        <div className="terminal-header">
-          <Terminal size={16} />
-          <span>System.DecisionEngine</span>
-        </div>
-        <div>&gt; Analyzing context...</div>
-        <div>&gt; Detected: [{context.mood} mood] + [{context.time_of_day}] + [{context.available_time}m avail]</div>
-        <div style={{ color: '#34d399', marginTop: '0.5rem' }}>&gt; Strategy Selected: {strategy}</div>
-        <div>&gt; Requesting personalized alternative...</div>
-      </div>
-
       <h3 className="meal-name">✨ {suggestion.meal_name}</h3>
       
       <div className="stats-row">

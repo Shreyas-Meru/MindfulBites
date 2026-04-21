@@ -1,41 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import CraveCrusher from './components/CraveCrusher';
 import ResultCard from './components/ResultCard';
-import Dashboard from './components/Dashboard';
 import './index.css';
 
 function App() {
   const [result, setResult] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [dashboardData, setDashboardData] = useState(null);
-
-  // Fetch Dashboard Nudge & Score on load
-  useEffect(() => {
-    const fetchDashboard = async () => {
-      try {
-        const response = await fetch('http://localhost:8000/api/dashboard');
-        if (response.ok) {
-          const data = await response.json();
-          setDashboardData(data);
-        }
-      } catch (err) {
-        console.error("Dashboard fetch error:", err);
-      }
-    };
-    fetchDashboard();
-  }, []);
-
-  const handleAcceptNudge = (craving, mood) => {
-    // If the user accepts the predictive nudge, trigger the analysis
-    handleAnalyze({ craving, mood });
-    
-    // Hide the nudge after clicking
-    setDashboardData(prev => ({
-      ...prev,
-      nudge: { ...prev.nudge, active: false }
-    }));
-  };
 
   const handleAnalyze = async (data) => {
     setIsLoading(true);
@@ -76,11 +47,6 @@ function App() {
       </header>
 
       <main>
-        <Dashboard 
-          dashboardData={dashboardData} 
-          onAcceptNudge={handleAcceptNudge} 
-        />
-        
         <CraveCrusher onSubmit={handleAnalyze} isLoading={isLoading} />
         
         {error && (
