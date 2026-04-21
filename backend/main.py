@@ -1,4 +1,9 @@
 import os
+import sys
+
+# Ensure backend package can import its own modules when run via uvicorn from root
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
